@@ -11,7 +11,8 @@ public static class DbInitializer
         using var scope = app.ApplicationServices.CreateScope();
         var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
 
-        await db.Database.MigrateAsync();
+        // For local dev: create schema if missing (no migrations required)
+        await db.Database.EnsureCreatedAsync();
 
         if (!await db.Wards.AnyAsync())
         {
