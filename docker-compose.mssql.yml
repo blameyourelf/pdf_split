@@ -3,6 +3,7 @@ version: '3.8'
 services:
   mssql:
     image: mcr.microsoft.com/mssql/server:2022-latest
+    platform: linux/amd64
     container_name: care_notes_mssql
     environment:
       - ACCEPT_EULA=Y
