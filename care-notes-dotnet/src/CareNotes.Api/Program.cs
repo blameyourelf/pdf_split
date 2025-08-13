@@ -1,4 +1,5 @@
 using CareNotes.Infrastructure;
+using CareNotes.Api.Data;
 using Microsoft.EntityFrameworkCore;
 using Serilog;
 
@@ -28,6 +29,9 @@ if (app.Environment.IsDevelopment())
 
 app.UseSerilogRequestLogging();
 app.UseHttpsRedirection();
+
+// Auto-migrate and seed for local dev/testing
+await app.EnsureMigratedAndSeededAsync(Log.Logger);
 
 // Health endpoint
 app.MapGet("/api/health", () => Results.Ok(new { status = "ok" }));
