@@ -4,6 +4,22 @@
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
+<style>
+  /* Page-scoped fallback to ensure cards render even if global CSS is cached */
+  .status-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin:1rem 0}
+  .status-card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:1rem;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  .status-info{border-top:4px solid #2563eb}
+  .status-warn{border-top:4px solid #d97706}
+  .status-neutral{border-top:4px solid #9ca3af}
+  .chip{display:inline-flex;align-items:center;gap:.4rem;border-radius:9999px;padding:.25rem .6rem;font-size:.85rem;border:1px solid #e5e7eb;background:#fff;color:#374151}
+  .chip-blue{border-color:#bfdbfe;background:#eff6ff;color:#1d4ed8}
+  .chip-grey{border-color:#e5e7eb;background:#f9fafb;color:#374151}
+  .chip-grid{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}
+  .info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-bottom:1rem}
+  .info-card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:.9rem 1rem}
+  .info-label{color:#6b7280;font-size:.9rem}
+  .info-value{font-weight:700}
+</style>
 <div class="hero">
   <div class="chip-grid">
     <span class="chip chip-blue">@Model.Ward</span>
