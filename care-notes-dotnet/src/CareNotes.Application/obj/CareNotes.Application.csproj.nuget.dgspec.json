@@ -1,0 +1,130 @@
+{
+  "format": 1,
+  "restore": {
+    "/Users/jamiesmith/Visual Studio Coding/pdf_split/care-notes-dotnet/src/CareNotes.Application/CareNotes.Application.csproj": {}
+  },
+  "projects": {
+    "/Users/jamiesmith/Visual Studio Coding/pdf_split/care-notes-dotnet/src/CareNotes.Application/CareNotes.Application.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/jamiesmith/Visual Studio Coding/pdf_split/care-notes-dotnet/src/CareNotes.Application/CareNotes.Application.csproj",
+        "projectName": "CareNotes.Application",
+        "projectPath": "/Users/jamiesmith/Visual Studio Coding/pdf_split/care-notes-dotnet/src/CareNotes.Application/CareNotes.Application.csproj",
+        "packagesPath": "/Users/jamiesmith/.nuget/packages/",
+        "outputPath": "/Users/jamiesmith/Visual Studio Coding/pdf_split/care-notes-dotnet/src/CareNotes.Application/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/jamiesmith/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "/Users/jamiesmith/Visual Studio Coding/pdf_split/care-notes-dotnet/src/CareNotes.Domain/CareNotes.Domain.csproj": {
+                "projectPath": "/Users/jamiesmith/Visual Studio Coding/pdf_split/care-notes-dotnet/src/CareNotes.Domain/CareNotes.Domain.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.300"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/9.0.304/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/Users/jamiesmith/Visual Studio Coding/pdf_split/care-notes-dotnet/src/CareNotes.Domain/CareNotes.Domain.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/jamiesmith/Visual Studio Coding/pdf_split/care-notes-dotnet/src/CareNotes.Domain/CareNotes.Domain.csproj",
+        "projectName": "CareNotes.Domain",
+        "projectPath": "/Users/jamiesmith/Visual Studio Coding/pdf_split/care-notes-dotnet/src/CareNotes.Domain/CareNotes.Domain.csproj",
+        "packagesPath": "/Users/jamiesmith/.nuget/packages/",
+        "outputPath": "/Users/jamiesmith/Visual Studio Coding/pdf_split/care-notes-dotnet/src/CareNotes.Domain/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/jamiesmith/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.300"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/9.0.304/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}

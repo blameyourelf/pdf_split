@@ -1,0 +1,12 @@
+/Users/jamiesmith/Visual Studio Coding/pdf_split/care-notes-dotnet/src/CareNotes.Domain/bin/Debug/net8.0/CareNotes.Domain.deps.json
+/Users/jamiesmith/Visual Studio Coding/pdf_split/care-notes-dotnet/src/CareNotes.Domain/bin/Debug/net8.0/CareNotes.Domain.dll
+/Users/jamiesmith/Visual Studio Coding/pdf_split/care-notes-dotnet/src/CareNotes.Domain/bin/Debug/net8.0/CareNotes.Domain.pdb
+/Users/jamiesmith/Visual Studio Coding/pdf_split/care-notes-dotnet/src/CareNotes.Domain/obj/Debug/net8.0/CareNotes.Domain.GeneratedMSBuildEditorConfig.editorconfig
+/Users/jamiesmith/Visual Studio Coding/pdf_split/care-notes-dotnet/src/CareNotes.Domain/obj/Debug/net8.0/CareNotes.Domain.AssemblyInfoInputs.cache
+/Users/jamiesmith/Visual Studio Coding/pdf_split/care-notes-dotnet/src/CareNotes.Domain/obj/Debug/net8.0/CareNotes.Domain.AssemblyInfo.cs
+/Users/jamiesmith/Visual Studio Coding/pdf_split/care-notes-dotnet/src/CareNotes.Domain/obj/Debug/net8.0/CareNotes.Domain.csproj.CoreCompileInputs.cache
+/Users/jamiesmith/Visual Studio Coding/pdf_split/care-notes-dotnet/src/CareNotes.Domain/obj/Debug/net8.0/CareNotes.Domain.sourcelink.json
+/Users/jamiesmith/Visual Studio Coding/pdf_split/care-notes-dotnet/src/CareNotes.Domain/obj/Debug/net8.0/CareNotes.Domain.dll
+/Users/jamiesmith/Visual Studio Coding/pdf_split/care-notes-dotnet/src/CareNotes.Domain/obj/Debug/net8.0/refint/CareNotes.Domain.dll
+/Users/jamiesmith/Visual Studio Coding/pdf_split/care-notes-dotnet/src/CareNotes.Domain/obj/Debug/net8.0/CareNotes.Domain.pdb
+/Users/jamiesmith/Visual Studio Coding/pdf_split/care-notes-dotnet/src/CareNotes.Domain/obj/Debug/net8.0/ref/CareNotes.Domain.dll

@@ -1,0 +1,16 @@
+/Users/jamiesmith/Visual Studio Coding/pdf_split/care-notes-dotnet/src/CareNotes.Application/bin/Debug/net9.0/CareNotes.Application.deps.json
+/Users/jamiesmith/Visual Studio Coding/pdf_split/care-notes-dotnet/src/CareNotes.Application/bin/Debug/net9.0/CareNotes.Application.dll
+/Users/jamiesmith/Visual Studio Coding/pdf_split/care-notes-dotnet/src/CareNotes.Application/bin/Debug/net9.0/CareNotes.Application.pdb
+/Users/jamiesmith/Visual Studio Coding/pdf_split/care-notes-dotnet/src/CareNotes.Application/bin/Debug/net9.0/CareNotes.Domain.dll
+/Users/jamiesmith/Visual Studio Coding/pdf_split/care-notes-dotnet/src/CareNotes.Application/bin/Debug/net9.0/CareNotes.Domain.pdb
+/Users/jamiesmith/Visual Studio Coding/pdf_split/care-notes-dotnet/src/CareNotes.Application/obj/Debug/net9.0/CareNotes.Application.csproj.AssemblyReference.cache
+/Users/jamiesmith/Visual Studio Coding/pdf_split/care-notes-dotnet/src/CareNotes.Application/obj/Debug/net9.0/CareNotes.Application.GeneratedMSBuildEditorConfig.editorconfig
+/Users/jamiesmith/Visual Studio Coding/pdf_split/care-notes-dotnet/src/CareNotes.Application/obj/Debug/net9.0/CareNotes.Application.AssemblyInfoInputs.cache
+/Users/jamiesmith/Visual Studio Coding/pdf_split/care-notes-dotnet/src/CareNotes.Application/obj/Debug/net9.0/CareNotes.Application.AssemblyInfo.cs
+/Users/jamiesmith/Visual Studio Coding/pdf_split/care-notes-dotnet/src/CareNotes.Application/obj/Debug/net9.0/CareNotes.Application.csproj.CoreCompileInputs.cache
+/Users/jamiesmith/Visual Studio Coding/pdf_split/care-notes-dotnet/src/CareNotes.Application/obj/Debug/net9.0/CareNotes.Application.sourcelink.json
+/Users/jamiesmith/Visual Studio Coding/pdf_split/care-notes-dotnet/src/CareNotes.Application/obj/Debug/net9.0/CareNote.3D6A6FCB.Up2Date
+/Users/jamiesmith/Visual Studio Coding/pdf_split/care-notes-dotnet/src/CareNotes.Application/obj/Debug/net9.0/CareNotes.Application.dll
+/Users/jamiesmith/Visual Studio Coding/pdf_split/care-notes-dotnet/src/CareNotes.Application/obj/Debug/net9.0/refint/CareNotes.Application.dll
+/Users/jamiesmith/Visual Studio Coding/pdf_split/care-notes-dotnet/src/CareNotes.Application/obj/Debug/net9.0/CareNotes.Application.pdb
+/Users/jamiesmith/Visual Studio Coding/pdf_split/care-notes-dotnet/src/CareNotes.Application/obj/Debug/net9.0/ref/CareNotes.Application.dll

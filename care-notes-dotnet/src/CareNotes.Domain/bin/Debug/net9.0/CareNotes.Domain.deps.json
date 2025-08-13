@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v9.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v9.0": {
+      "CareNotes.Domain/1.0.0": {
+        "runtime": {
+          "CareNotes.Domain.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "CareNotes.Domain/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}
