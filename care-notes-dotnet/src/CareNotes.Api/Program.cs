@@ -12,8 +12,10 @@ builder.Host.UseSerilog((ctx, lc) => lc
     .WriteTo.Console());
 
 // EF Core SQL Server
+var connString = builder.Configuration.GetConnectionString("Default")
+                 ?? "Server=localhost,14333;Database=CareNotes;User Id=sa;Password=YourStrong!Passw0rd;TrustServerCertificate=True;";
 builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("Default")));
+    options.UseSqlServer(connString));
 
 // MVC + Swagger
 builder.Services.AddControllersWithViews();
