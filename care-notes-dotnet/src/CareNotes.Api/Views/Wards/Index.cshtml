@@ -3,9 +3,15 @@
     ViewData["Title"] = "Contingency EPR Digital Notes Viewer";
 }
 
-@section Styles {}
+<style>
+  .ward-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+  .ward-card { background: white; border-radius: 8px; padding: 1.5rem; box-shadow: 0 2px 4px rgba(0,0,0,0.1); transition: all .2s ease; text-decoration: none; color: inherit; border-top: 4px solid #4299e1; }
+  .ward-card:hover { transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,.1); }
+  .ward-icon { font-size: 2rem; color: #4299e1; margin-bottom: .5rem; }
+  .title-center { text-align: center; }
+</style>
 
-<div class="has-text-centered">
+<div class="title-center">
   <h1 class="title">Contingency EPR Digital Notes Viewer</h1>
   <p class="subtitle">Select a Ward to View Patient Records</p>
 </div>
@@ -19,17 +25,16 @@
   </div>
 </div>
 
-<div class="columns is-multiline" id="ward-cards">
+<div class="ward-grid" id="ward-cards">
 @foreach (var w in Model)
 {
-  <div class="column is-one-fifth">
-    <a href="/Wards/Details/@w.WardNumber" class="card" data-ward="@w.WardNumber">
-      <div class="card-content has-text-centered">
-        <p class="title is-5"><i class="fas fa-hospital-user mr-2"></i>@w.DisplayName</p>
-        <p class="subtitle is-6">@w.PatientCount Patients</p>
-      </div>
-    </a>
-  </div>
+  <a href="/Wards/Details/@w.WardNumber" class="ward-card" data-ward="@w.WardNumber">
+    <div class="has-text-centered">
+      <div class="ward-icon"><i class="fas fa-hospital-user"></i></div>
+      <div class="title is-5">@w.DisplayName</div>
+      <div class="subtitle is-6">@w.PatientCount Patients</div>
+    </div>
+  </a>
 }
 </div>
 
@@ -39,7 +44,7 @@ function filterWards(){
   const cards = document.querySelectorAll('#ward-cards [data-ward]');
   cards.forEach(c => {
     const ward = c.getAttribute('data-ward').toLowerCase();
-    c.parentElement.style.display = ward.includes(q) ? '' : 'none';
+    c.style.display = ward.includes(q) ? '' : 'none';
   });
 }
 </script>
