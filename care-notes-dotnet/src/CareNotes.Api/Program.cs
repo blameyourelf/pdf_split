@@ -33,7 +33,7 @@ app.UseHttpsRedirection();
 app.UseStaticFiles();
 
 // Auto-migrate and seed for local dev/testing
-await app.EnsureMigratedAndSeededAsync(Log.Logger);
+await app.EnsureMigratedAndSeededAsync(app.Logger);
 
 // Health endpoint
 app.MapGet("/api/health", () => Results.Ok(new { status = "ok" }));
