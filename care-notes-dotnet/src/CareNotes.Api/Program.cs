@@ -15,7 +15,8 @@ builder.Host.UseSerilog((ctx, lc) => lc
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("Default")));
 
-// Minimal API and Swagger
+// MVC + Swagger
+builder.Services.AddControllersWithViews();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
@@ -29,6 +30,7 @@ if (app.Environment.IsDevelopment())
 
 app.UseSerilogRequestLogging();
 app.UseHttpsRedirection();
+app.UseStaticFiles();
 
 // Auto-migrate and seed for local dev/testing
 await app.EnsureMigratedAndSeededAsync(Log.Logger);
@@ -45,5 +47,10 @@ app.MapGet("/api/patients", async (AppDbContext db) =>
         .ToListAsync();
     return Results.Ok(patients);
 });
+
+// MVC routes
+app.MapControllerRoute(
+    name: "default",
+    pattern: "{controller=Wards}/{action=Index}/{id?}");
 
 app.Run();

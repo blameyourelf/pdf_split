@@ -1,0 +1,45 @@
+@model List<CareNotes.Api.Controllers.WardVm>
+@{
+    ViewData["Title"] = "Contingency EPR Digital Notes Viewer";
+}
+
+@section Styles {}
+
+<div class="has-text-centered">
+  <h1 class="title">Contingency EPR Digital Notes Viewer</h1>
+  <p class="subtitle">Select a Ward to View Patient Records</p>
+</div>
+
+<div class="box">
+  <div class="field">
+    <div class="control has-icons-left">
+      <input class="input is-medium" type="text" id="ward-search" placeholder="Search wards..." oninput="filterWards()">
+      <span class="icon is-left"><i class="fas fa-search"></i></span>
+    </div>
+  </div>
+</div>
+
+<div class="columns is-multiline" id="ward-cards">
+@foreach (var w in Model)
+{
+  <div class="column is-one-fifth">
+    <a href="/Wards/Details/@w.WardNumber" class="card" data-ward="@w.WardNumber">
+      <div class="card-content has-text-centered">
+        <p class="title is-5"><i class="fas fa-hospital-user mr-2"></i>@w.DisplayName</p>
+        <p class="subtitle is-6">@w.PatientCount Patients</p>
+      </div>
+    </a>
+  </div>
+}
+</div>
+
+<script>
+function filterWards(){
+  const q = document.getElementById('ward-search').value.toLowerCase();
+  const cards = document.querySelectorAll('#ward-cards [data-ward]');
+  cards.forEach(c => {
+    const ward = c.getAttribute('data-ward').toLowerCase();
+    c.parentElement.style.display = ward.includes(q) ? '' : 'none';
+  });
+}
+</script>

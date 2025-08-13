@@ -1,0 +1,93 @@
+@model CareNotes.Api.Controllers.PatientDetailsVm
+@{
+    ViewData["Title"] = $"Patient {Model.PatientId}";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="patient-header">
+  <div class="tag is-info is-light mb-2"><i class="fas fa-hospital-user mr-2"></i>@Model.Ward</div>
+  <h1 class="title">Patient Record</h1>
+  <p class="subtitle">Database Record</p>
+  <p class="subtitle" style="font-size:0.9rem;color:#718096;">Last updated: @Model.PdfCreationTime.ToString("yyyy-MM-dd HH:mm:ss")</p>
+</div>
+
+<div class="box">
+  <div class="columns is-multiline">
+    <div class="column is-one-quarter">
+      <p class="has-text-grey">Name</p><p class="has-text-weight-semibold">@Model.Name</p>
+    </div>
+    <div class="column is-one-quarter">
+      <p class="has-text-grey">Patient ID</p><p class="has-text-weight-semibold">@Model.PatientId</p>
+    </div>
+    <div class="column is-one-quarter">
+      <p class="has-text-grey">Ward</p><p class="has-text-weight-semibold">@Model.Ward</p>
+    </div>
+    <div class="column is-one-quarter">
+      <p class="has-text-grey">DOB</p><p class="has-text-weight-semibold">@(Model.Dob?.ToString("yyyy-MM-dd") ?? "")</p>
+    </div>
+  </div>
+
+  <!-- Clinical status cards -->
+  <div class="columns">
+    <div class="column">
+      <div class="notification is-info is-light">
+        <p class="has-text-weight-semibold mb-1">DNACPR</p>
+        <p>Status: @Model.Clinical?.DNACPRStatus.ToString() ?? "Unknown"</p>
+        <p>Last reviewed: @Model.Clinical?.DNACPRLastReviewedAtUtc?.ToString("yyyy-MM-dd HH:mm") ?? "-"</p>
+      </div>
+    </div>
+    <div class="column">
+      <div class="notification is-warning is-light">
+        <p class="has-text-weight-semibold mb-1">Treatment Escalation</p>
+        <p>Level: @Model.Clinical?.TreatmentEscalationLevel.ToString() ?? "Unknown"</p>
+        <p>Last reviewed: @Model.Clinical?.TEPLastReviewedAtUtc?.ToString("yyyy-MM-dd HH:mm") ?? "-"</p>
+      </div>
+    </div>
+    <div class="column">
+      <div class="notification is-light">
+        <p class="has-text-weight-semibold mb-1">Next of Kin</p>
+        @if (Model.Contacts.Any())
+        {
+          var nok = Model.Contacts.FirstOrDefault(c => c.IsPrimary) ?? Model.Contacts.First();
+          <p>@nok.FullName (@nok.Relationship)</p>
+          <p>Verified: @nok.LastVerifiedAtUtc?.ToString("yyyy-MM-dd") ?? "-"</p>
+        }
+        else
+        {
+          <p>No contacts recorded</p>
+        }
+      </div>
+    </div>
+  </div>
+
+  <h3 class="title is-5 mt-5"><i class="fas fa-notes-medical mr-2"></i>Continuous Care Notes</h3>
+
+  <table class="table is-fullwidth">
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Staff Member</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+    @foreach (var n in Model.Notes)
+    {
+      var date = n.TimestampUtc.ToLocalTime();
+      <tr>
+        <td>@date.ToString("yyyy-MM-dd")</td>
+        <td>
+          @date.ToString("HH:mm")
+          @if (n.IsNew)
+          {
+            <span class="tag is-success is-light ml-2">NEW</span>
+          }
+        </td>
+        <td>@n.Staff</td>
+        <td style="white-space: pre-wrap; line-height: 1.2;">@n.Text</td>
+      </tr>
+    }
+    </tbody>
+  </table>
+</div>

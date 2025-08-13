@@ -1,0 +1,49 @@
+@model CareNotes.Api.Controllers.WardDetailsVm
+@{
+    ViewData["Title"] = $"Ward {Model.WardNumber}";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="ward-header">
+  <h1 class="title">@Model.DisplayName</h1>
+  <p class="subtitle"><span class="icon mr-1"><i class="fas fa-user-injured"></i></span>@Model.Patients.Count Patients</p>
+</div>
+
+<div class="box">
+  <div class="field">
+    <div class="control has-icons-left">
+      <input class="input is-medium" type="text" id="search" placeholder="Search by Patient ID or Name" oninput="filterPatients()">
+      <span class="icon is-left"><i class="fas fa-search"></i></span>
+    </div>
+  </div>
+</div>
+
+<ul class="patient-list" id="patient-list">
+@foreach (var p in Model.Patients)
+{
+  <li style="margin-bottom: 0.75rem;">
+    <a href="/Patients/Details/@p.HospitalId" class="patient-card">
+      <div class="is-flex is-align-items-center">
+        <span class="icon has-text-info mr-3"><i class="fas fa-user"></i></span>
+        <div class="patient-details">
+          <span class="patient-id has-text-weight-semibold">@p.HospitalId</span>
+          <br />
+          <span class="patient-name has-text-grey">@p.Name</span>
+        </div>
+      </div>
+      <i class="fas fa-chevron-right"></i>
+    </a>
+  </li>
+}
+</ul>
+
+<script>
+function filterPatients(){
+  const q = document.getElementById('search').value.toLowerCase();
+  const rows = document.querySelectorAll('#patient-list li');
+  rows.forEach(li => {
+    const text = li.innerText.toLowerCase();
+    li.style.display = text.includes(q) ? '' : 'none';
+  });
+}
+</script>

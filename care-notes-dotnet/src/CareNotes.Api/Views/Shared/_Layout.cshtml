@@ -1,0 +1,41 @@
+@{
+    Layout = null;
+    var year = DateTime.UtcNow.Year;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>@ViewData["Title"] - Contingency EPR Digital Notes Viewer</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bulma/0.9.3/css/bulma.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { padding: 20px; font-family: 'Inter', sans-serif; background-color: #f8fafc; min-height: 100vh; }
+    .navbar { background: white; box-shadow: 0 2px 4px rgba(0,0,0,.05); padding: 1rem 2rem; margin-bottom: 2rem; }
+    .container { max-width: 1400px; margin: 0 auto; }
+    .footer { background: white; padding: 1rem; text-align: center; color: #718096; font-size: .875rem; border-top: 1px solid #e2e8f0; margin-top: 2rem; }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container is-flex is-justify-content-space-between">
+      <div class="user-info"><i class="fas fa-user"></i> Welcome</div>
+      <div>
+        <a href="/Wards" class="button is-info is-light mr-2"><span class="icon"><i class="fas fa-th-large"></i></span><span>All Wards</span></a>
+      </div>
+    </div>
+  </nav>
+  <div class="container">
+    @RenderBody()
+  </div>
+  <footer class="footer">
+    <div class="container">
+      <p>© @year Jamie Smith. All rights reserved.</p>
+      <p>Contingency EPR Digital Notes Viewer</p>
+    </div>
+  </footer>
+</body>
+</html>
