@@ -4,38 +4,32 @@
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<div class="ward-header">
+<div class="hero">
   <h1 class="title">@Model.DisplayName</h1>
-  <p class="subtitle"><span class="icon mr-1"><i class="fas fa-user-injured"></i></span>@Model.Patients.Count Patients</p>
-</div>
-
-<div class="box">
-  <div class="field">
-    <div class="control has-icons-left">
-      <input class="input is-medium" type="text" id="search" placeholder="Search by Patient ID or Name" oninput="filterPatients()">
-      <span class="icon is-left"><i class="fas fa-search"></i></span>
-    </div>
+  <p class="subtitle subtitle-muted">@Model.Patients.Count Patients</p>
+  <div class="search-wrap">
+    <input class="search-input" type="text" id="search" placeholder="Search by Patient ID or Name" oninput="filterPatients()" />
   </div>
 </div>
 
-<ul class="patient-list" id="patient-list">
+<div class="list" id="patient-list">
 @foreach (var p in Model.Patients)
 {
-  <li style="margin-bottom: 0.75rem;">
-    <a href="/Patients/Details/@p.HospitalId" class="patient-card">
-      <div class="is-flex is-align-items-center">
-        <span class="icon has-text-info mr-3"><i class="fas fa-user"></i></span>
-        <div class="patient-details">
-          <span class="patient-id has-text-weight-semibold">@p.HospitalId</span>
-          <br />
-          <span class="patient-name has-text-grey">@p.Name</span>
-        </div>
+  <a href="/Patients/Details/@p.HospitalId" class="list-card">
+    <div class="list-left">
+      <svg class="list-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 12a5 5 0 100-10 5 5 0 000 10z" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M3 21a9 9 0 1118 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <div class="list-title">@p.HospitalId</div>
+        <div class="list-sub">@p.Name</div>
       </div>
-      <i class="fas fa-chevron-right"></i>
-    </a>
-  </li>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
 }
-</ul>
+</div>
 
 <script>
 function filterPatients(){

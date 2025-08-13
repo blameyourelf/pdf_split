@@ -11,3 +11,37 @@ body{padding:20px;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubun
 .ward-card{background:#fff;border-radius:8px;padding:1.5rem;box-shadow:0 2px 4px rgba(0,0,0,.1);transition:all .2s ease;text-decoration:none;color:inherit;border-top:4px solid #4299e1}
 .ward-card:hover{transform:translateY(-2px);box-shadow:0 4px 8px rgba(0,0,0,.1)}
 .ward-icon{font-size:2rem;color:#4299e1;margin-bottom:.5rem}
+
+/* Reusable hero + search */
+.hero{background:#f4f8ff;border-radius:12px;padding:2rem 1rem;margin-bottom:1.25rem}
+.title-center{text-align:center}
+.subtitle-muted{color:#6b7280}
+.search-wrap{background:#fff;border-radius:12px;padding:1rem;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.search-input{width:100%;border:1px solid #e5e7eb;border-radius:10px;padding:.9rem 1.1rem;font-size:1rem}
+
+/* List rows (patients) */
+.list{display:flex;flex-direction:column;gap:.75rem}
+.list-card{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:1rem 1.25rem;box-shadow:0 1px 2px rgba(0,0,0,.04);text-decoration:none;color:inherit;transition:transform .15s ease, box-shadow .2s ease}
+.list-card:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(0,0,0,.08)}
+.list-left{display:flex;align-items:center;gap:.9rem}
+.list-icon{width:28px;height:28px;color:#2563eb}
+.list-title{font-weight:700}
+.list-sub{color:#6b7280;font-size:.95rem}
+.chevron{width:18px;height:18px;color:#9ca3af}
+
+/* Info grid */
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-bottom:1rem}
+.info-card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:.9rem 1rem}
+.info-label{color:#6b7280;font-size:.9rem}
+.info-value{font-weight:700}
+
+/* Status cards */
+.status-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin:1rem 0}
+.status-card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:1rem}
+.status-info{border-top:4px solid #2563eb}
+.status-warn{border-top:4px solid #d97706}
+.status-neutral{border-top:4px solid #9ca3af}
+
+/* Notes table tweaks */
+.notes-table th{background:#f7fafc}
+.notes-table td{line-height:1.2}
