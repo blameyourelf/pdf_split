@@ -24,6 +24,68 @@ This plan migrates the current Python/FastAPI backend to a modern, secure .NET s
   - If legacy PDFs remain the source of truth: keep `IsPdfNote` and parsing service; otherwise pull from EPR when available.
   - Provide a one‑time ETL from existing Postgres/sqlite into SQL Server (small console using Dapper or EF bulk insert).
 
+### Patient page extensions (DNACPR, Treatment Escalation, NOK)
+To support richer patient context on the notes page while keeping flexibility and compliance:
+
+- Schema additions (EF Core entities, SQL Server tables):
+  - `PatientClinicalStatus`
+    - `Id`, `PatientId` (FK)
+    - `DNACPRStatus` (enum: Unknown, NotApplicable, NotInPlace, InPlace)
+    - `DNACPRDetails` (NVARCHAR(1024))
+    - `DNACPRDocumentUrl` (NVARCHAR(512)) [optional link to scanned directive]
+    - `DNACPRLastReviewedAt` (UTC DateTime)
+    - `TreatmentEscalationLevel` (enum: WardBased, HDU, ICU, Other)
+    - `TreatmentEscalationNotes` (NVARCHAR(2048))
+    - `TEPDocumentUrl` (NVARCHAR(512))
+    - `TEPLastReviewedAt` (UTC DateTime)
+    - `EffectiveFromUtc`, `EffectiveToUtc` (versioning, optional)
+    - `CreatedByUserId`, `UpdatedByUserId`, `CreatedAtUtc`, `UpdatedAtUtc`
+    - Indexes: `IX_PatientClinicalStatus_PatientId`, `IX_PatientClinicalStatus_EffectiveToUtc`
+  - `PatientContact`
+    - `Id`, `PatientId` (FK)
+    - `FullName`, `Relationship`, `Phone`, `Email`, `PreferredContactMethod` (enum)
+    - `IsNextOfKin` (bit), `IsPrimary` (bit), `ConsentToContact` (bit)
+    - `LastVerifiedAtUtc` (DateTime)
+    - `CreatedAtUtc`, `UpdatedAtUtc`
+    - Indexes: `IX_PatientContact_PatientId`, `IX_PatientContact_IsNextOfKin`
+
+- API design:
+  - GET `GET /api/patients/{id}/summary` → aggregates patient, ward, latest clinical status, NOK contacts (minimal PHI, paginated contacts if needed)
+  - Clinical status
+    - `GET /api/patients/{id}/clinical-status` (latest or by effective date)
+    - `PUT /api/patients/{id}/clinical-status` (upsert latest; server sets audit fields)
+  - Contacts
+    - `GET /api/patients/{id}/contacts`
+    - `POST /api/patients/{id}/contacts` (create), `PATCH /api/contacts/{contactId}` (partial update), `DELETE` (soft delete)
+
+- RBAC and privacy:
+  - View: authenticated users; configurable policy to restrict DNACPR/TEP visibility to clinician/admin if required by local policy.
+  - Write: clinician/admin only. Every create/update/delete action audited.
+  - Audit READ for clinical status access, recording intent minimally (no PHI in audit message).
+  - Mask contact details in logs; never emit phone/email in logs.
+
+- UI/UX (patient notes page):
+  - Add cards above notes:
+    - DNACPR: status pill, last reviewed timestamp, link to directive if present
+    - Treatment escalation: level indicator, notes, last reviewed
+    - NOK/Contacts: primary NOK with relationship and last verified; expandable list for more contacts
+  - Visual alerts if DNACPR/TEP status is Unknown or review is stale (> X days, configurable).
+  - Inline edit for authorized roles with optimistic concurrency (rowversion) and clear audit banners.
+
+- Validation and lifecycle:
+  - Require `LastVerifiedAtUtc` when creating/updating contacts; phone/email format validation.
+  - Require review timestamps for DNACPR/TEP when status/level is set; allow document URL or stored document reference (future: blob storage integration).
+  - Optional effective dating to retain history; display only active record in summary.
+
+- Retention and audit:
+  - These fields are clinical record; default retention aligns with notes (e.g., 8 years or per NHS policy).
+  - Dedicated audit entries: `clinical_status.read`, `clinical_status.update`, `contact.create|update|delete` with patientId and user.
+
+- Testing:
+  - Unit: enum parsing, validation rules, effective dating logic, contact normalization.
+  - Integration: authorization matrix (viewer vs clinician vs admin), audit generation on reads/writes, summary aggregation.
+  - UI integration (if SPA later): e2e tests for editing flows and stale status highlighting.
+
 ### Security controls
 - **SSO**: Azure AD OpenID Connect (code flow). Enforce HTTPS, validate audiences/issuers, clock skew, token lifetime.
 - **RBAC**: Map AAD groups to roles; maintain local Roles table as fallback/override. Default: all authenticated users can read wards/patients; writes limited to clinician/admin. Admin manages users and templates.
