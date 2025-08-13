@@ -4,35 +4,42 @@
 }
 
 <style>
-  .ward-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
-  .ward-card { background: white; border-radius: 8px; padding: 1.5rem; box-shadow: 0 2px 4px rgba(0,0,0,0.1); transition: all .2s ease; text-decoration: none; color: inherit; border-top: 4px solid #4299e1; }
-  .ward-card:hover { transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,.1); }
-  .ward-icon { font-size: 2rem; color: #4299e1; margin-bottom: .5rem; }
+  .hero { background: #f4f8ff; border-radius: 12px; padding: 2rem 1rem; margin-bottom: 1.25rem; }
   .title-center { text-align: center; }
+  .subtitle-muted { color: #6b7280; }
+  .search-wrap { background: #fff; border-radius: 12px; padding: 1rem; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+  .search-input { width: 100%; border: 1px solid #e5e7eb; border-radius: 10px; padding: .9rem 1.1rem; font-size: 1rem; }
+  .ward-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+  .ward-card { background: white; border-radius: 14px; padding: 1.25rem 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,.06), 0 6px 24px rgba(0,0,0,.06); transition: transform .15s ease, box-shadow .2s ease; text-decoration: none; color: inherit; border: 1px solid #e5e7eb; }
+  .ward-card:hover { transform: translateY(-3px); box-shadow: 0 4px 10px rgba(0,0,0,.08), 0 10px 32px rgba(0,0,0,.10);} 
+  .ward-heading { display:flex; align-items:center; gap:.9rem; justify-content:center; }
+  .ward-icon { width:34px; height:34px; color:#2563eb; }
+  .ward-name { font-weight: 700; font-size: 1.1rem; }
+  .ward-count { color:#6b7280; font-size:.95rem; margin-top:.25rem; }
 </style>
 
-<div class="title-center">
+<div class="hero title-center">
   <h1 class="title">Contingency EPR Digital Notes Viewer</h1>
-  <p class="subtitle">Select a Ward to View Patient Records</p>
-</div>
-
-<div class="box">
-  <div class="field">
-    <div class="control has-icons-left">
-      <input class="input is-medium" type="text" id="ward-search" placeholder="Search wards..." oninput="filterWards()">
-      <span class="icon is-left"><i class="fas fa-search"></i></span>
-    </div>
+  <p class="subtitle subtitle-muted">Select a Ward to View Patient Records</p>
+  <div class="search-wrap">
+    <input class="search-input" type="text" id="ward-search" placeholder="Search wards..." oninput="filterWards()" />
   </div>
+  <div style="height: .25rem;"></div>
 </div>
 
 <div class="ward-grid" id="ward-cards">
 @foreach (var w in Model)
 {
   <a href="/Wards/Details/@w.WardNumber" class="ward-card" data-ward="@w.WardNumber">
-    <div class="has-text-centered">
-      <div class="ward-icon"><i class="fas fa-hospital-user"></i></div>
-      <div class="title is-5">@w.DisplayName</div>
-      <div class="subtitle is-6">@w.PatientCount Patients</div>
+    <div class="ward-heading">
+      <svg class="ward-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 21V5a2 2 0 012-2h12a2 2 0 012 2v16" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M9 3v6m6-6v6M3 9h18M8 13h2m4 0h2M8 17h2m4 0h2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <div class="ward-name">@w.DisplayName</div>
+        <div class="ward-count">@w.PatientCount Patients</div>
+      </div>
     </div>
   </a>
 }
